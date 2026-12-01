@@ -18,6 +18,9 @@
     <link rel="stylesheet" href="styles/tokens.css" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/page.css" />
+    <link rel="stylesheet" href="styles/marquee.css" />
+    <link rel="stylesheet" href="styles/compare.css" />
+    <link rel="stylesheet" href="styles/gallery.css" />
     <link rel="stylesheet" href="styles/footer.css" />
     <link rel="stylesheet" href="styles/theme.css" />
   </head>
@@ -64,6 +67,334 @@
             id="eq"
             aria-label="Буквы E и Q, вращающиеся в трёх измерениях"
           ></pre>
+        </div>
+      </section>
+
+      <!-- ── marquee ────────────────────────────────────────── -->
+      <div class="mq" data-marquee aria-hidden="true">
+        <canvas class="mq__field" data-mq-field></canvas>
+        <div class="mq__track" data-mq-track>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── comparison ─────────────────────────────────────── -->
+      <section class="cmp-sec" data-glyph-field aria-label="Сравнение SONARIS EQ с другими эквалайзерами">
+        <canvas class="cmp-sec__field" aria-hidden="true"></canvas>
+
+        <div class="cmp-sec__in">
+          <div class="cmp">
+            <div class="cmp__head">
+              <span class="cmp__label">// сравнение с рынком</span>
+              <span class="cmp__label">открытая бета 0.2.0</span>
+            </div>
+
+            <div class="cmp__switch" data-cmp-switch role="group" aria-label="С кем сравнить"></div>
+
+            <div class="cmp__scroll">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="brand__sub">Характеристика</span></th>
+                    <th scope="col" class="tbl__us">
+                      <span class="brand">
+                        <span class="cmp__us-logo" role="img" aria-label="SONARIS EQ"></span>
+                      </span>
+                    </th>
+                    <th scope="col">
+                      <span class="brand">
+                        <img class="brand__logo" src="assets/competitors/fabfilter.png" alt="FabFilter" width="90" height="96" />
+                        <span class="brand__name">FabFilter<span class="brand__sub">Pro-Q 3</span></span>
+                      </span>
+                    </th>
+                    <th scope="col">
+                      <span class="brand">
+                        <img class="brand__logo" src="assets/competitors/pultec.png" alt="Pultec" width="219" height="96" />
+                        <span class="brand__name">Pultec<span class="brand__sub">EQP-1A</span></span>
+                      </span>
+                    </th>
+                    <th scope="col">
+                      <span class="brand">
+                        <img class="brand__logo" src="assets/competitors/tdr-nova.png" alt="TDR Nova" width="96" height="96" />
+                        <span class="brand__name">TDR Nova<span class="brand__sub">dynamic EQ</span></span>
+                      </span>
+                    </th>
+                    <th scope="col">
+                      <span class="brand">
+                        <img class="brand__logo" src="assets/competitors/izotope-ozone.png" alt="iZotope Ozone" width="96" height="96" />
+                        <span class="brand__name">Ozone<span class="brand__sub">EQ</span></span>
+                      </span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">01</span>Полос обработки</th>
+                    <td class="tbl__us">24 полосы</td>
+                    <td>до 24 полос</td>
+                    <td class="is-none">2 полосы, как у лампового прибора</td>
+                    <td>4 полосы</td>
+                    <td>8 полос</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">02</span>Типы фильтров</th>
+                    <td class="tbl__us">10 типов: полка, колокол, срез и другие</td>
+                    <td>10 типов: полка, колокол, срез и другие</td>
+                    <td class="is-none">2 полки: низкая и высокая, без колокола</td>
+                    <td>5 типов</td>
+                    <td>8 типов</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">03</span>Без задержки сигнала</th>
+                    <td class="tbl__us">да, при игре вживую</td>
+                    <td>да</td>
+                    <td>да, работает как настоящий прибор</td>
+                    <td>да</td>
+                    <td class="is-none">нет, сигнал приходит с задержкой</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">04</span>Линейная фаза</th>
+                    <td class="tbl__us">да, точность 4096, есть режим ×4 точнее</td>
+                    <td>да, любой точности на выбор</td>
+                    <td class="is-none">нет</td>
+                    <td class="is-none">нет</td>
+                    <td class="is-none">нет</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">05</span>Динамика на каждой полосе</th>
+                    <td class="tbl__us">да, сжатие и расширение</td>
+                    <td>да</td>
+                    <td class="is-none">нет</td>
+                    <td>да, сжатие и расширение</td>
+                    <td>да</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">06</span>Запуск с другого трека (sidechain)</th>
+                    <td class="tbl__us">да, например от бочки</td>
+                    <td class="is-none">нет</td>
+                    <td class="is-none">нет</td>
+                    <td class="is-none">нет</td>
+                    <td class="is-none">нет</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">07</span>Раздельная правка центра и краёв (Mid/Side)</th>
+                    <td class="tbl__us">да, плюс обычные левый и правый</td>
+                    <td>да</td>
+                    <td class="is-none">нет</td>
+                    <td>да</td>
+                    <td>да</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">08</span>Звук как у лампового прибора</th>
+                    <td class="tbl__us">да, мягкий окрас в духе Pultec</td>
+                    <td class="is-none">нет, звучит чисто</td>
+                    <td>это копия лампового Pultec</td>
+                    <td class="is-none">нет, звучит чисто</td>
+                    <td>да, есть режим окраса</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">09</span>Подкраска, насыщение (сатурация)</th>
+                    <td class="tbl__us">3 вида подкраски на выбор</td>
+                    <td class="is-none">нет</td>
+                    <td>только то, что даёт лампа</td>
+                    <td class="is-none">нет</td>
+                    <td class="is-none">нет</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">10</span>Авто-компенсация громкости</th>
+                    <td class="tbl__us">да, громкость не растёт от правок</td>
+                    <td>да, без настройки</td>
+                    <td class="is-none">нет</td>
+                    <td class="is-none">нет</td>
+                    <td class="is-none">нет</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">11</span>Как покупается</th>
+                    <td class="tbl__us">просто скачать, без ключа и аккаунта</td>
+                    <td>ключ и регистрация</td>
+                    <td class="is-none">только вместе с железом</td>
+                    <td>ключ и регистрация</td>
+                    <td>подписка</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tbl__n">12</span>Сколько весит и как ставится</th>
+                    <td class="tbl__us">7 МБ, отдельно и как плагин (VST3)</td>
+                    <td>около 120 МБ</td>
+                    <td class="is-none">это прибор в стойке 19″, а не плагин</td>
+                    <td>около 90 МБ</td>
+                    <td>ставится всем пакетом целиком</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── screens ────────────────────────────────────────── -->
+      <div class="mq mq--screens" data-marquee aria-hidden="true">        <canvas class="mq__field" data-mq-field></canvas>
+        <div class="mq__track" data-mq-track>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+          <div class="mq__item" data-mq-item>
+            <span class="mq__logo"></span>
+            <span class="mq__sep">+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── screens ────────────────────────────────────────── -->
+      <section class="shots-sec" data-gallery aria-labelledby="shots-title">
+        <div class="shots-sec__grid" aria-hidden="true"></div>
+        <span class="shots-sec__label">// как это выглядит</span>
+        <h2 class="shots-sec__title" id="shots-title">
+          Один экран, <em>вся работа</em>
+        </h2>
+
+        <div class="shots" data-shots>
+          <div class="shots__stage" data-shots-stage>
+            <!-- Each card carries both themes and scripts/gallery.js picks the
+                 one the page is in, so the screens change with the switch
+                 instead of staying in whichever palette they were taken in. -->
+            <figure class="shot" data-shot data-x="-320" data-y="15" data-order="0" data-dir="left" tabindex="0">
+              <div class="shot__frame">
+                <img class="shot__img" data-shot-img data-dark="assets/shots/ui-dark-1.webp"
+                     data-light="assets/shots/ui-light-1.webp"
+                     alt="Эквалайзер с пятью полосами: полка на низах, срез на 210 Гц, подъём на верхах"
+                     width="640" height="501" loading="lazy" decoding="async" draggable="false" />
+              </div>
+              <figcaption class="shot__cap">24 полосы</figcaption>
+            </figure>
+            <figure class="shot" data-shot data-x="-160" data-y="32" data-order="1" data-dir="left" tabindex="0">
+              <div class="shot__frame">
+                <img class="shot__img" data-shot-img data-dark="assets/shots/ui-dark-2.webp"
+                     data-light="assets/shots/ui-light-2.webp"
+                     alt="Полосы высокого среза и присутствия: срез 24 дБ на 80 Гц, подъём 2.4 кГц"
+                     width="640" height="501" loading="lazy" decoding="async" draggable="false" />
+              </div>
+              <figcaption class="shot__cap">Линейная фаза</figcaption>
+            </figure>
+            <figure class="shot" data-shot data-x="0" data-y="8" data-order="2" data-dir="right" tabindex="0">
+              <div class="shot__frame">
+                <img class="shot__img" data-shot-img data-dark="assets/shots/ui-dark-3.webp"
+                     data-light="assets/shots/ui-light-3.webp"
+                     alt="Наклон кривой на шине барабанов: пологий наклон и два узких движения"
+                     width="640" height="501" loading="lazy" decoding="async" draggable="false" />
+              </div>
+              <figcaption class="shot__cap">Динамика</figcaption>
+            </figure>
+            <figure class="shot" data-shot data-x="160" data-y="22" data-order="3" data-dir="right" tabindex="0">
+              <div class="shot__frame">
+                <img class="shot__img" data-shot-img data-dark="assets/shots/ui-dark-4.webp"
+                     data-light="assets/shots/ui-light-4.webp"
+                     alt="Аналоговая полка на низах с ослаблением и сатурация на верхах"
+                     width="640" height="501" loading="lazy" decoding="async" draggable="false" />
+              </div>
+              <figcaption class="shot__cap">Сатурация</figcaption>
+            </figure>
+            <figure class="shot" data-shot data-x="320" data-y="44" data-order="4" data-dir="left" tabindex="0">
+              <div class="shot__frame">
+                <img class="shot__img" data-shot-img data-dark="assets/shots/ui-dark-5.webp"
+                     data-light="assets/shots/ui-light-5.webp"
+                     alt="Шесть узких колоколов: срез 48 Гц, подъём 155 Гц, правка на 2.6 кГц"
+                     width="640" height="501" loading="lazy" decoding="async" draggable="false" />
+              </div>
+              <figcaption class="shot__cap">Mid/Side</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="shots__cta">
+          <a class="hbtn hbtn--ghost" href="#download">Скачать и посмотреть <span class="ftr__ext" aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -166,5 +497,9 @@
     <script src="scripts/footer.js"></script>
     <script src="scripts/eq.js"></script>
     <script src="scripts/nodal.js"></script>
+    <script src="scripts/glyphs.js"></script>
+    <script src="scripts/marquee.js"></script>
+    <script src="scripts/gallery.js"></script>
+    <script src="scripts/compare.js"></script>
   </body>
 </html>

@@ -191,6 +191,25 @@
   .ftr {
     margin-top: 56px;
   }
+  /* Two columns leave the fields too narrow to read their values on a
+     phone, and the third field sits alone; one column reads straight
+     down, each field ruled off from the next. */
+  .ftr__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ftr__field,
+  .ftr__field:nth-child(2n) {
+    border-right: 0;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .ftr__field,
+  .ftr__field:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--hair-2);
+  }
+  .ftr__field:last-child {
+    border-bottom: 0;
+  }
   .ftr__stage {
     height: 192px;
   }

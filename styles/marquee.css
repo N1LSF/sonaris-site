@@ -1,0 +1,122 @@
+/* ─────────────────────────────────────────────────────────────
+   SONARIS — marquee
+   A hairline strip between the hero and the comparison: the lockup
+   repeats across the page and drifts. A pointer over it wakes an
+   ASCII wave that runs along the strip and lifts the logos as it
+   passes (scripts/marquee.js). Everything is drawn in the page's
+   own ink, so a theme flip recolours it with no extra rules.
+   ───────────────────────────────────────────────────────────── */
+
+.mq {
+  position: relative;
+  isolation: isolate;
+  height: 58px;
+  margin-top: 56px;
+  overflow: hidden;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  background: var(--paper);
+}
+
+/* the copy that opens the screens section sits on the section itself */
+.mq--screens {
+  margin-top: 0;
+}
+
+.mq__field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--ink-4);
+  --mq-accent: var(--mint-dim);
+}
+
+html[data-theme="dark"] .mq__field {
+  --mq-accent: var(--mint-line);
+}
+
+.mq__track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+  animation: mq-run 46s linear infinite;
+  will-change: transform;
+}
+
+.mq__item {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  flex: none;
+  will-change: transform;
+}
+
+.mq__logo {
+  display: block;
+  width: 132px;
+  height: 23px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("../assets/logo-lockup.svg") no-repeat left center / contain;
+  mask: url("../assets/logo-lockup.svg") no-repeat left center / contain;
+  color: var(--ink-4);
+  transition: color 0.25s;
+}
+
+.mq:hover .mq__logo {
+  color: var(--ink-2);
+}
+
+.mq__sep {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--ink-4);
+}
+
+@keyframes mq-run {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* a still strip for anyone who asked motion to stop */
+@media (prefers-reduced-motion: reduce) {
+  .mq__track {
+    animation: none;
+  }
+}
+
+html[data-motion="reduced"] .mq__track {
+  animation: none;
+}
+
+@media (max-width: 720px) {
+  .mq {
+    height: 48px;
+    margin-top: 36px;
+  }
+  .mq--screens {
+    margin-top: 0;
+  }
+  .mq__logo {
+    width: 104px;
+    height: 18px;
+  }
+  /* With the comparison gone the two strips would sit back to back and
+     read as one glitch; on a phone the page keeps the strip that opens
+     the screens section. */
+  .mq:not(.mq--screens) {
+    display: none;
+  }
+}

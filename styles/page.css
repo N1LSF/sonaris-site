@@ -258,17 +258,51 @@
 }
 
 @media (max-width: 720px) {
+  .hd__in {
+    gap: 12px;
+    height: 56px;
+  }
+  .hd__logo {
+    width: 108px;
+    height: 19px;
+  }
+  .hero {
+    padding-top: 26px;
+  }
   .hero h1 {
-    font-size: 34px;
+    margin-bottom: 16px;
+    font-size: clamp(28px, 8.6vw, 34px);
+  }
+  .hero__sub {
+    margin-bottom: 24px;
+  }
+  /* Two buttons side by side leave each one too narrow to read on a
+     phone; stacked and full width they also grow into a comfortable
+     tap target. */
+  .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .hero__cta .hbtn {
+    justify-content: center;
+    padding: 13px 16px;
   }
   .eq-stage {
-    height: 320px;
+    display: none;
   }
-  .eq {
-    font-size: 7px;
+  .hero-license {
+    margin-top: 40px;
   }
   .hero-license__text {
     padding: 26px 20px;
+  }
+  .hero-license__text h2 {
+    font-size: 22px;
+  }
+  .hero__line {
+    margin-top: -6px;
+    line-height: 1.5;
   }
 }
 

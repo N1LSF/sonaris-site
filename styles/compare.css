@@ -1,0 +1,342 @@
+/* ─────────────────────────────────────────────────────────────
+   SONARIS — сравнение с рынком
+   A full-bleed band between the hero and the free block. The band's
+   own background is the glyph field (scripts/glyphs.js); the table
+   sits on paper in front of it, so the field reads as the section's
+   surface and never fights the text.
+   ───────────────────────────────────────────────────────────── */
+
+.cmp-sec {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 0;
+  padding: 34px 0 88px;
+}
+
+/* the field takes its ink from the section, so a theme flip is a
+   repaint in the new colour — same rule as the nodal hero field */
+.cmp-sec__field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--ink-3);
+  --glyph-accent: var(--mint-dim);
+  opacity: 0.9;
+}
+
+html[data-theme="dark"] .cmp-sec__field {
+  --glyph-accent: var(--mint-line);
+  opacity: 1;
+}
+
+.cmp-sec__in {
+  position: relative;
+  z-index: 1;
+  max-width: var(--w-page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ── the table block ─────────────────────────────────────── */
+.cmp {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.cmp__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.cmp__label {
+  font-size: 10px;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cmp__scroll {
+  overflow-x: auto;
+}
+
+/* ── the table ───────────────────────────────────────────── */
+.tbl {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tbl th,
+.tbl td {
+  padding: 15px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--hair-2);
+}
+
+.tbl th + th,
+.tbl td + td {
+  border-left: 1px solid var(--hair-2);
+}
+
+.tbl tbody tr:last-child th,
+.tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tbl thead th {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 400;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand__logo {
+  display: block;
+  width: auto;
+  height: 26px;
+  flex: none;
+}
+
+.brand__name {
+  display: block;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.brand__sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* the key column */
+.tbl tbody th {
+  width: 27%;
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.tbl__n {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.tbl td {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ours: the one lit column */
+.tbl .tbl__us {
+  background: var(--wash);
+  border-left: 1px solid var(--hair);
+  border-right: 1px solid var(--hair);
+}
+
+/* the lockup is a mask, like the one in the header */
+.cmp__us-logo {
+  display: block;
+  width: 118px;
+  height: 21px;
+  background: currentColor;
+  -webkit-mask: url("../assets/logo-lockup.svg") no-repeat left center / contain;
+  mask: url("../assets/logo-lockup.svg") no-repeat left center / contain;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .cmp__us-logo {
+  color: var(--ink);
+}
+
+/* a dash for "not there" reads quieter than the word */
+.tbl .is-none {
+  color: var(--ink-3);
+}
+
+/* ── phone switch ────────────────────────────────────────── */
+/* Built by scripts/compare.js from the table's own headers; only the
+   phone layout needs it. */
+.cmp__switch {
+  display: none;
+}
+
+/* ── responsive ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .cmp-sec {
+    padding: 26px 0 64px;
+  }
+}
+
+@media (max-width: 720px) {
+  /* The comparison is off on a phone for now: the block stays in the
+     markup and in the build, and the rules below are its phone layout
+     for when it comes back. Hiding it is this one rule. */
+  .cmp-sec {
+    display: none;
+  }
+
+  .cmp__head {
+    padding: 10px 16px;
+  }
+  /* Behind a tall phone layout the glyph field reads as noise at the
+     edges of every row; the table needs a still surface there. */
+  .cmp-sec__field {
+    opacity: 0.35;
+  }
+
+  /* Five answers per row, twelve rows: on a phone that is one wall of
+     text and nothing compares. So the phone keeps two answers in a
+     row — ours and one product, picked from the switch — and the
+     heading, the number and a hairline do the scanning. */
+  .cmp__scroll {
+    overflow-x: visible;
+  }
+  .tbl {
+    display: block;
+    min-width: 0;
+  }
+  .tbl thead {
+    display: none;
+  }
+  .tbl tbody,
+  .tbl tr,
+  .tbl th,
+  .tbl td {
+    display: block;
+    width: auto;
+  }
+  .tbl tr {
+    padding: 12px 14px 14px;
+  }
+  .tbl tr + tr {
+    border-top: 1px solid var(--hair-2);
+  }
+  .tbl th,
+  .tbl td,
+  .tbl th + th,
+  .tbl td + td {
+    padding: 0;
+    border: 0;
+  }
+  .tbl tbody th {
+    width: auto;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  .tbl__n {
+    display: inline;
+    margin: 0 6px 0 0;
+  }
+
+  /* only our answer and the chosen product's */
+  .tbl tbody td {
+    display: none;
+    margin-top: 5px;
+    padding: 6px 9px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .tbl tbody td.tbl__us {
+    display: block;
+    background: var(--wash);
+    border-left: 2px solid var(--ink);
+    font-weight: 700;
+  }
+  .cmp[data-cmp="0"] .tbl tbody td:nth-of-type(2),
+  .cmp[data-cmp="1"] .tbl tbody td:nth-of-type(3),
+  .cmp[data-cmp="2"] .tbl tbody td:nth-of-type(4),
+  .cmp[data-cmp="3"] .tbl tbody td:nth-of-type(5) {
+    display: block;
+    color: var(--ink-2);
+  }
+
+  /* who said it, above the answer */
+  .tbl tbody td::before {
+    display: block;
+    margin-bottom: 1px;
+    font-size: 9px;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .tbl tbody td.tbl__us::before {
+    content: "SONARIS";
+    color: var(--ink);
+  }
+  .tbl tbody td:nth-of-type(2)::before {
+    content: "FabFilter";
+  }
+  .tbl tbody td:nth-of-type(3)::before {
+    content: "Pultec";
+  }
+  .tbl tbody td:nth-of-type(4)::before {
+    content: "TDR Nova";
+  }
+  .tbl tbody td:nth-of-type(5)::before {
+    content: "Ozone";
+  }
+}
+
+/* the switch itself, phone only */
+@media (max-width: 720px) {
+  .cmp__switch {
+    position: sticky;
+    top: 56px;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--hair-2);
+    background: var(--paper);
+    scrollbar-width: none;
+  }
+  .cmp__switch::-webkit-scrollbar {
+    display: none;
+  }
+  .cmp__pick {
+    flex: none;
+    padding: 7px 10px;
+    border: 1px solid var(--field-line);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    white-space: nowrap;
+    transition: color 0.18s, border-color 0.18s, background 0.18s;
+  }
+  .cmp__pick[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+}

@@ -37,13 +37,15 @@
     box(0, 0, 0.72, 0.2), // bottom arm
   ];
 
-  // Q — square ring plus a tail.
+  // Q — square ring plus a tail. The tail must overlap the bottom bar
+  // and stay inside the letter's 0.72 width: sitting tangent to the
+  // ring it broke off into a separate slab once the word turned.
   const Q = [
     box(0, 0, 0.2, 1), // left
     box(0.52, 0, 0.2, 1), // right
     box(0.2, 0.8, 0.32, 0.2), // top
     box(0.2, 0, 0.32, 0.2), // bottom
-    box(0.5, -0.16, 0.36, 0.17), // tail
+    box(0.44, -0.18, 0.34, 0.22), // tail
   ];
 
   // Lay the letters out, then centre the whole word on the origin.
@@ -134,15 +136,24 @@
   }
 
   /* ── view fit ────────────────────────────────────────────────
-     The spin swings the letters a long way down, so the projection
-     is centred on the model's own envelope rather than on the grid,
-     and scaled just enough to keep every angle inside the block.   */
+     A cell is taller than it is wide, so one model unit has to span
+     more columns than rows; without that the letters are squashed
+     sideways and the Q's counter closes into a slit.
+
+     The spin reaches further than the resting pose, so the scale is
+     chosen from the whole turn but the frame is centred on the pose
+     you actually look at.                                          */
   const PITCH_LO = 0.1;
   const PITCH_HI = 0.3;
-  const AIR_TOP = 1;
-  const AIR_BOTTOM = 4;
-  // extra rows of lift, so the word sits high rather than dead-centre
-  const LIFT = 2;
+  const REST_YAW = -0.22;
+  const REST_PITCH = 0.2;
+  // share of the block's height the spin is allowed to reach
+  const FILL = 0.80;
+  // columns to pull the word left of centre
+  const SHIFT_X = -8;
+  // samples per cell, per axis: 1 gives a jagged right edge, and the
+  // edge is what reads as a filter tearing the letter apart
+  const SS = 3;
 
   function cornersOf(b) {
     const { x0, y0, x1, y1, z0, z1 } = b;
@@ -152,30 +163,48 @@
     ];
   }
 
-  function fitView({ cols, rows }) {
-    const focal = Math.min(cols * 0.52, rows * 1.15) * 2.0;
-    const cy = (rows - 1) / 2;
+  // projected extents of the model, in units of focal length
+  function span(poses) {
+    let left = Infinity;
+    let right = -Infinity;
     let top = Infinity;
     let bottom = -Infinity;
-    for (let a = 0; a < Math.PI * 2; a += 0.05) {
-      for (let p = PITCH_LO; p <= PITCH_HI + 1e-6; p += 0.02) {
-        for (const b of parts) {
-          for (const v of cornersOf(b)) {
-            const r = rotateAt(v, a, p);
-            if (CAM - r[2] <= 0.15) continue;
-            const sy = cy - (r[1] / (CAM - r[2])) * focal;
-            if (sy < top) top = sy;
-            if (sy > bottom) bottom = sy;
-          }
+    for (const pose of poses) {
+      for (const b of parts) {
+        for (const v of cornersOf(b)) {
+          const r = rotateAt(v, pose[0], pose[1]);
+          if (CAM - r[2] <= 0.15) continue;
+          const invz = 1 / (CAM - r[2]);
+          if (r[0] * invz < left) left = r[0] * invz;
+          if (r[0] * invz > right) right = r[0] * invz;
+          if (r[1] * invz < top) top = r[1] * invz;
+          if (r[1] * invz > bottom) bottom = r[1] * invz;
         }
       }
     }
-    // rows of air: a single one above, a little more below — the
-    // word sits high in the block, clear of its bottom edge
-    const scale = Math.min(1, (rows - 1 - AIR_TOP - AIR_BOTTOM) / (bottom - top));
+    return { left, right, top, bottom };
+  }
+
+  function fitView({ cols, rows, cw, ch }) {
+    const ax = ch / cw; // a model unit covers this many columns
+    const spin = [];
+    for (let a = 0; a < Math.PI * 2; a += 0.05) {
+      for (let p = PITCH_LO; p <= PITCH_HI + 1e-6; p += 0.02) spin.push([a, p]);
+    }
+    const turning = span(spin);
+    const rest = span([[REST_YAW, REST_PITCH]]);
+
+    const focal = Math.min(
+      ((rows - 1) * FILL) / (turning.bottom - turning.top),
+      (cols - 1 - SHIFT_X * 2) / ((turning.right - turning.left) * ax)
+    );
+
     return {
-      focal: focal * scale,
-      cyShift: AIR_TOP - LIFT - top * scale - cy * (1 - scale),
+      focal,
+      ax,
+      cxShift: SHIFT_X,
+      // put the middle of the resting pose on the middle of the block
+      cyShift: ((rest.top + rest.bottom) / 2) * focal,
     };
   }
 
@@ -192,29 +221,13 @@
     const cs = getComputedStyle(out);
     const fontSize = parseFloat(cs.fontSize) || 10;
     const lineHeight = parseFloat(cs.lineHeight) || fontSize;
+    // Measure the glyph the renderer actually draws. In this face the
+    // block characters are wider than a space, so a grid sized from
+    // 'M' overflowed the stage and the right of the word was cut off.
     const probe = document.createElement('span');
+    probe.textContent = '█'.repeat(40);
     probe.style.cssText =
       'position:absolute;visibility:hidden;white-space:pre;font:inherit;line-height:1;';
-
-    // Measure the widest glyph in the ramp, not 'M'. Basis33 has no block
-    // characters, so the browser draws ░▒▓█ from a fallback face about 1.34x
-    // wider. Sizing the grid on 'M' makes every block run past its cell and
-    // the word overflows the stage, clipped on the right.
-    let widest = 'M';
-    let widestW = 0;
-    for (const ch of RAMP) {
-      if (ch === ' ') continue;
-      probe.textContent = ch.repeat(40);
-      out.appendChild(probe);
-      const w = probe.getBoundingClientRect().width / 40;
-      if (w > widestW) {
-        widestW = w;
-        widest = ch;
-      }
-      probe.remove();
-    }
-
-    probe.textContent = widest.repeat(40);
     out.appendChild(probe);
     const cw = probe.getBoundingClientRect().width / 40;
     probe.remove();
@@ -242,7 +255,7 @@
     [-WORD_W / 2 + 0.72 + GAP + 0.36, 0], // Q
   ];
 
-  function publishAnchors(cx, cy, focal, cw, ch) {
+  function publishAnchors(cx, cy, focal, cw, ch, ax) {
     const box = stage.getBoundingClientRect();
     const out = [];
     for (const [lx, ly] of LETTER_CENTRE) {
@@ -250,7 +263,7 @@
         const p = rotate([lx, ly, z]);
         const invz = 1 / (CAM - p[2]);
         out.push({
-          x: box.left + (cx + p[0] * invz * focal) * cw,
+          x: box.left + (cx + p[0] * invz * focal * ax) * cw,
           y: box.top + (cy - p[1] * invz * focal) * ch,
           // the face nearer the camera throws a stronger wave
           amp: z === FRONT_Z ? 1.06 : 0.94,
@@ -270,32 +283,34 @@
     const glyph = new Array(n).fill(' ');
     const tone = new Float32Array(n);
 
-    const cx = (cols - 1) / 2;
+    const cx = (cols - 1) / 2 + fit.cxShift;
     const cy = (rows - 1) / 2 + fit.cyShift;
     const focal = fit.focal;
-    const aspect = cw / ch; // characters are taller than wide
+    const ax = fit.ax;
 
-    publishAnchors(cx, cy, focal, cw, ch);
+    publishAnchors(cx, cy, focal, cw, ch, ax);
 
     const project = (p) => {
       const invz = 1 / (CAM - p[2]);
       if (CAM - p[2] <= 0.15) return null;
       return {
-        x: cx + p[0] * invz * focal,
+        x: cx + p[0] * invz * focal * ax,
         y: cy - p[1] * invz * focal,
         invz,
       };
     };
 
-    const plot = (sx, sy, invz, ch2, t) => {
-      const xi = Math.round(sx);
-      const yi = Math.round(sy);
+    const plotCell = (xi, yi, invz, ch2, t) => {
       if (xi < 0 || xi >= cols || yi < 0 || yi >= rows) return;
       const i = xi + yi * cols;
       if (invz <= depth[i]) return;
       depth[i] = invz;
       glyph[i] = ch2;
       tone[i] = t;
+    };
+
+    const plot = (sx, sy, invz, ch2, t) => {
+      plotCell(Math.round(sx), Math.round(sy), invz, ch2, t);
     };
 
     if (!wire) {
@@ -321,16 +336,21 @@
         L = Math.max(0, Math.min(1, 0.34 + L * 0.72));
         const g = RAMP[Math.max(1, Math.round(L * (RAMP.length - 1)))];
 
-        // rasterise the quad as two triangles
+        // rasterise the quad as two triangles, sampled per subcell so
+        // a cell is filled by how much of it the face covers
         const tris = [
           [pr[0], pr[1], pr[2]],
           [pr[0], pr[2], pr[3]],
         ];
         for (const t of tris) {
-          const minX = Math.max(0, Math.floor(Math.min(t[0].x, t[1].x, t[2].x)));
-          const maxX = Math.min(cols - 1, Math.ceil(Math.max(t[0].x, t[1].x, t[2].x)));
-          const minY = Math.max(0, Math.floor(Math.min(t[0].y, t[1].y, t[2].y)));
-          const maxY = Math.min(rows - 1, Math.ceil(Math.max(t[0].y, t[1].y, t[2].y)));
+          const loX = Math.min(t[0].x, t[1].x, t[2].x);
+          const hiX = Math.max(t[0].x, t[1].x, t[2].x);
+          const loY = Math.min(t[0].y, t[1].y, t[2].y);
+          const hiY = Math.max(t[0].y, t[1].y, t[2].y);
+          const minX = Math.max(0, Math.floor(loX));
+          const maxX = Math.min(cols - 1, Math.ceil(hiX));
+          const minY = Math.max(0, Math.floor(loY));
+          const maxY = Math.min(rows - 1, Math.ceil(hiY));
           if (maxX < minX || maxY < minY) continue;
 
           const area =
@@ -340,17 +360,24 @@
 
           for (let y = minY; y <= maxY; y++) {
             for (let x = minX; x <= maxX; x++) {
-              const px = x + 0.5;
-              const py = y + 0.5;
-              const w0 =
-                ((t[1].x - px) * (t[2].y - py) - (t[2].x - px) * (t[1].y - py)) / area;
-              const w1 =
-                ((t[2].x - px) * (t[0].y - py) - (t[0].x - px) * (t[2].y - py)) / area;
-              const w2 = 1 - w0 - w1;
-              if (w0 < -0.02 || w1 < -0.02 || w2 < -0.02) continue;
-              const invz =
-                w0 * t[0].invz + w1 * t[1].invz + w2 * t[2].invz;
-              plot(px, py, invz, g, L);
+              let hits = 0;
+              let invzSum = 0;
+              for (let sy = 0; sy < SS; sy++) {
+                for (let sx = 0; sx < SS; sx++) {
+                  const px = x + (sx + 0.5) / SS;
+                  const py = y + (sy + 0.5) / SS;
+                  const w0 =
+                    ((t[1].x - px) * (t[2].y - py) - (t[2].x - px) * (t[1].y - py)) / area;
+                  const w1 =
+                    ((t[2].x - px) * (t[0].y - py) - (t[0].x - px) * (t[2].y - py)) / area;
+                  const w2 = 1 - w0 - w1;
+                  if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+                  hits++;
+                  invzSum += w0 * t[0].invz + w1 * t[1].invz + w2 * t[2].invz;
+                }
+              }
+              if (hits * 2 < SS * SS) continue;
+              plotCell(x, y, invzSum / hits, g, L);
             }
           }
         }
