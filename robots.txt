@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# The installer is a binary download, not a page: indexing it would put a
+# file that never changes in the results instead of the landing page.
+Disallow: /downloads/
+
+Sitemap: https://sonaris-eq.ru/sitemap.xml

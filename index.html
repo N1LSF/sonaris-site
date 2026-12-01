@@ -8,13 +8,44 @@
       name="description"
       content="Бесплатный параметрический эквалайзер на 24 полосы. Три режима фазы, аналоговые кривые, сатурация и динамика на каждой полосе. VST3 и Standalone для Windows. Открытая бета."
     />
+    <link rel="canonical" href="https://sonaris-eq.ru/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Sonaris" />
+    <meta name="theme-color" content="#0b1511" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef2ec" media="(prefers-color-scheme: light)" />
+
+    <!-- Icons. favicon.svg first: a browser that understands it prefers the
+         vector at any size, and the .ico is the fallback for the rest. -->
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SONARIS EQ" />
+    <meta property="og:url" content="https://sonaris-eq.ru/" />
     <meta property="og:title" content="SONARIS EQ: 24 полосы, три режима фазы" />
     <meta
       property="og:description"
       content="Бесплатный эквалайзер для Windows. Аналоговые кривые, сатурация и динамика на каждой полосе. Открытая бета 0.2.0."
     />
     <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="https://sonaris-eq.ru/assets/og/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Интерфейс SONARIS EQ: спектр, кривая эквалайзера и пять полос"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SONARIS EQ: 24 полосы, три режима фазы" />
+    <meta
+      name="twitter:description"
+      content="Бесплатный эквалайзер для Windows. Аналоговые кривые, сатурация и динамика на каждой полосе."
+    />
+    <meta name="twitter:image" content="https://sonaris-eq.ru/assets/og/og-image.png" />
     <link rel="stylesheet" href="styles/tokens.css" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/page.css" />
@@ -23,6 +54,88 @@
     <link rel="stylesheet" href="styles/gallery.css" />
     <link rel="stylesheet" href="styles/footer.css" />
     <link rel="stylesheet" href="styles/theme.css" />
+
+    <!-- One page, one product: the three nodes describe the same thing from
+         the angles a search result can show — the software itself, the site
+         as a whole, and the FAQ answers under it. They are one @graph rather
+         than three scripts so the ids can reference each other. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://sonaris-eq.ru/#software",
+            "name": "SONARIS EQ",
+            "alternateName": "Sonaris EQ",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Audio plugin",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareVersion": "0.2.0",
+            "description": "Бесплатный параметрический эквалайзер на 24 полосы с тремя режимами фазы, аналоговыми кривыми, сатурацией и динамикой на каждой полосе. VST3 и Standalone.",
+            "url": "https://sonaris-eq.ru/",
+            "downloadUrl": "https://sonaris-eq.ru/downloads/SONARIS-EQ-0.2.0-setup.exe",
+            "image": "https://sonaris-eq.ru/assets/og/og-image.png",
+            "inLanguage": "ru",
+            "featureList": [
+              "24 полосы",
+              "Три режима фазы: нулевая задержка, натуральная, линейная",
+              "Аналоговые кривые",
+              "Сатурация на каждой полосе",
+              "Динамика на каждой полосе",
+              "Mid/Side и выбор канала на каждой полосе",
+              "Автоусиление и соло-мониторинг"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "RUB",
+              "availability": "https://schema.org/InStock"
+            },
+            "fileSize": "8.6MB",
+            "softwareRequirements": "Windows 10 или 11, VST3-хост"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sonaris-eq.ru/#website",
+            "url": "https://sonaris-eq.ru/",
+            "name": "SONARIS EQ",
+            "inLanguage": "ru",
+            "publisher": { "@id": "https://sonaris-eq.ru/#software" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://sonaris-eq.ru/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Сколько стоит SONARIS EQ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Нисколько. Плагин бесплатен целиком, без ключа, аккаунта и ограничений по времени. Сейчас это открытая бета."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Какие форматы поддерживаются?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "VST3 и отдельное приложение Standalone. Обе сборки для Windows 10 и 11."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Чем SONARIS EQ отличается от других эквалайзеров?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "24 полосы, три режима фазы от нулевой задержки до линейной, аналоговые кривые, а также сатурация и динамика на каждой полосе — всё в одном окне."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <!-- ── header ───────────────────────────────────────────── -->
