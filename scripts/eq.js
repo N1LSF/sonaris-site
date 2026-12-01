@@ -193,9 +193,28 @@
     const fontSize = parseFloat(cs.fontSize) || 10;
     const lineHeight = parseFloat(cs.lineHeight) || fontSize;
     const probe = document.createElement('span');
-    probe.textContent = 'M'.repeat(40);
     probe.style.cssText =
       'position:absolute;visibility:hidden;white-space:pre;font:inherit;line-height:1;';
+
+    // Measure the widest glyph in the ramp, not 'M'. Basis33 has no block
+    // characters, so the browser draws ░▒▓█ from a fallback face about 1.34x
+    // wider. Sizing the grid on 'M' makes every block run past its cell and
+    // the word overflows the stage, clipped on the right.
+    let widest = 'M';
+    let widestW = 0;
+    for (const ch of RAMP) {
+      if (ch === ' ') continue;
+      probe.textContent = ch.repeat(40);
+      out.appendChild(probe);
+      const w = probe.getBoundingClientRect().width / 40;
+      if (w > widestW) {
+        widestW = w;
+        widest = ch;
+      }
+      probe.remove();
+    }
+
+    probe.textContent = widest.repeat(40);
     out.appendChild(probe);
     const cw = probe.getBoundingClientRect().width / 40;
     probe.remove();
