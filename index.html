@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SONARIS EQ: параметрический эквалайзер для Windows, 24 полосы</title>
+    <meta
+      name="description"
+      content="Бесплатный параметрический эквалайзер на 24 полосы. Три режима фазы, аналоговые кривые, сатурация и динамика на каждой полосе. VST3 и Standalone для Windows. Открытая бета."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SONARIS EQ: 24 полосы, три режима фазы" />
+    <meta
+      property="og:description"
+      content="Бесплатный эквалайзер для Windows. Аналоговые кривые, сатурация и динамика на каждой полосе. Открытая бета 0.2.0."
+    />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/page.css" />
+    <link rel="stylesheet" href="styles/footer.css" />
+    <link rel="stylesheet" href="styles/theme.css" />
+  </head>
+  <body>
+    <!-- ── header ───────────────────────────────────────────── -->
+    <header class="hd">
+      <div class="hd__in">
+        <a class="hd__lockup" href="./" aria-label="Sonaris EQ, на главную">
+          <span class="hd__logo" aria-hidden="true"></span>
+        </a>
+        <nav class="hd__nav" aria-label="Основная навигация">
+          <a href="#download">Скачать</a>
+        </nav>
+        <div class="hd__right">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <span class="theme-toggle__dot" aria-hidden="true"></span>
+            <span class="theme-toggle__label">тёмная</span>
+          </button>
+          <a class="hbtn hbtn--sm" href="#download">Скачать</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ── hero ───────────────────────────────────────────── -->
+      <section class="hero">
+        <canvas class="nodal" data-nodal aria-hidden="true"></canvas>
+        <div class="hero__text">
+          <h1>Эквалайзер на 24 полосы <em>для Windows.</em></h1>
+          <p class="hero__sub">
+            Параметрический эквалайзер для Windows. Десять типов фильтров, срезы
+            до 96 дБ/окт, аналоговые кривые, сатурация и динамика на каждой
+            полосе. Три режима фазы, от нулевой задержки до линейной.
+          </p>
+          <div class="hero__cta">
+            <a class="hbtn" href="#download">Скачать для Windows <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3.4 7.4 2.6v5.1H2zM8.4 2.4 14 1.6v6.1H8.4zM2 8.7h5.4v5.1L2 13zM8.4 8.7H14v6.1l-5.6-.8z" fill="currentColor"/></svg></a>
+            <a class="hbtn hbtn--ghost" href="https://alfaonline.org/public/mrv2/yNCbVpAwBx" target="_blank" rel="noopener noreferrer">Поддержать разработчика <span class="ftr__ext" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="eq-stage" id="eq-stage">
+          <pre
+            class="eq"
+            id="eq"
+            aria-label="Буквы E и Q, вращающиеся в трёх измерениях"
+          ></pre>
+        </div>
+      </section>
+
+      <!-- ── free ───────────────────────────────────────────── -->
+      <section class="hero-license" id="download">
+        <div class="hero-license__text">
+          <span class="sec-label">// бесплатно</span>
+          <h2>Бесплатно. Без ключа и без аккаунта.</h2>
+          <p>
+            Скачиваете установщик, ставите, работаете. Ни регистрации, ни
+            лицензионного ключа, ни ограничений по времени. SONARIS EQ сейчас в
+            открытой бете и бесплатен целиком, без урезанных функций.
+          </p>
+          <p>
+            Если плагин пригодился, можно угостить разработчика коктейлем. Это
+            по желанию и никак не влияет на доступ.
+          </p>
+          <div class="hero__cta">
+            <a class="hbtn" href="downloads/SONARIS-EQ-0.2.0-setup.exe" download>
+              Скачать установщик <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3.4 7.4 2.6v5.1H2zM8.4 2.4 14 1.6v6.1H8.4zM2 8.7h5.4v5.1L2 13zM8.4 8.7H14v6.1l-5.6-.8z" fill="currentColor"/></svg>
+            </a>
+            <a class="hbtn hbtn--ghost" href="https://alfaonline.org/public/mrv2/yNCbVpAwBx" target="_blank" rel="noopener noreferrer" id="donate">Угостить коктейлем <span class="ftr__ext" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero__line">Донат ничего не открывает дополнительно.</p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- ── footer ─────────────────────────────────────────── -->
+    <footer class="ftr" aria-label="Подвал сайта Sonaris">
+      <div class="ftr__in">
+        <!-- striped rail -->
+        <div class="ftr__rail" aria-hidden="true"></div>
+
+        <!-- four ruled technical fields -->
+        <div class="ftr__band">
+          <div class="ftr__grid">
+            <div class="ftr__field">
+              <h2 class="ftr__label" id="ftr-nav">Плагин</h2>
+              <nav aria-labelledby="ftr-nav">
+                <ul class="ftr__list">
+                  <li><a href="#download"><svg class="ftr__ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7M3.2 5.4 6 8.2l2.8-2.8M1.6 10.4h8.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg><span>Скачать</span></a></li>
+                  <li><a href="https://alfaonline.org/public/mrv2/yNCbVpAwBx" target="_blank" rel="noopener noreferrer"><svg class="ftr__ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 3.6v4.8M4.7 5.1h2.6M4.7 6.9h2.6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Донат</span></a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="ftr__field">
+              <h2 class="ftr__label" id="ftr-connect">Связь</h2>
+              <ul class="ftr__list" aria-labelledby="ftr-connect">
+                <li><a href="https://t.me/Akibayashi" target="_blank" rel="noopener noreferrer"><svg class="ftr__ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 2.2h9.2v6.2H5.4L2.6 10.2V8.4H1.4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"/></svg><span>Написать</span></a></li>
+                <li><a href="https://alfaonline.org/public/mrv2/yNCbVpAwBx" target="_blank" rel="noopener noreferrer"><svg class="ftr__ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 3.6v4.8M4.7 5.1h2.6M4.7 6.9h2.6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Донат</span></a></li>
+              </ul>
+            </div>
+
+            <div class="ftr__field">
+              <h2 class="ftr__label" id="ftr-system">Система</h2>
+              <dl class="ftr__meta" aria-labelledby="ftr-system">
+                <div>
+                  <dt>Версия</dt>
+                  <dd>0.2.0 · 7 МБ</dd>
+                </div>
+                <div>
+                  <dt>Форматы</dt>
+                  <dd>VST3 · Standalone</dd>
+                </div>
+                <div>
+                  <dt>Платформа</dt>
+                  <dd>Windows 10 / 11 · 64-бит</dd>
+                </div>
+                <div>
+                  <dt>Интерфейс</dt>
+                  <dd>WebView2</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <!-- fire stage -->
+        <div class="ftr__band ftr__band--stage">
+          <div class="ftr__stage">
+            <span class="ftr__reg ftr__reg--a" aria-hidden="true">+ 00.ftr</span>
+            <span class="ftr__reg ftr__reg--b" aria-hidden="true"
+              ><span data-ftr-live>ascii.live</span> +</span
+            >
+
+            <div class="ftr__fire">
+              <canvas data-ftr-fire data-brand="SONARIS" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/theme.js"></script>
+    <script src="scripts/motion.js"></script>
+    <script src="scripts/footer.js"></script>
+    <script src="scripts/eq.js"></script>
+    <script src="scripts/nodal.js"></script>
+  </body>
+</html>
