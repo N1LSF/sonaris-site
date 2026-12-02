@@ -1,0 +1,4 @@
+
+# Installers are published as GitHub releases, not committed: the WebView2
+# runtime makes them ~290 MB, past what a Pages repo should hold.
+downloads/*.exe
